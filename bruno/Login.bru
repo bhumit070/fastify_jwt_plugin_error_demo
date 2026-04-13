@@ -1,0 +1,25 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:39423/api/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "demo_user"
+  }
+}
+
+script:post-response {
+  // Automatically extract the token from the response and set it as an environment variable
+  // so the subsequent protected route can use it dynamically.
+  if (res.status === 200 && res.body.token) {
+    bru.setEnvVar("token", res.body.token);
+  }
+}

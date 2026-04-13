@@ -1,0 +1,19 @@
+meta {
+  name: Protected Route
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:39423/api/protected
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+vars:pre-request {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJkZW1vX3VzZXIiLCJpYXQiOjE3NzYwOTk1MDMsImV4cCI6MTc3NjEwMzEwM30.KqW8URUJZAoCwIckCF5QwAV3-AyJXmMbPCq_pqSeneU
+}
